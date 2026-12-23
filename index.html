@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NavX Realty | QR Code Generator</title>
- <script>
-  document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/qrcodejs@1.0.0/qrcode.min.js"></scr' + 'ipt>');
-</script>
+  <script>
+    document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/qrcodejs@1.0.0/qrcode.min.js"></scr' + 'ipt>');
+  </script>
   <style>
     :root {
       --navx-navy: #0F294A;
@@ -149,9 +149,13 @@
       justify-content: center;
     }
     #qrcode canvas {
+      display: block !important;
       max-width: 240px;
       height: auto;
       border-radius: 8px;
+    }
+    #qrcode img {
+      display: none !important;
     }
   </style>
 </head>
