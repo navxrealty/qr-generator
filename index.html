@@ -3,46 +3,270 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Code Generator</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <title>NavX Realty | QR Code Generator</title>
+  <script src="https://cloudflare.com"></script>
   <style>
-    body { font-family: system-ui, sans-serif; display: flex; justify-content: center; padding: 3rem 1rem; background: #f4f4f9; }
-    .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px; width: 100%; text-align: center; }
-    input { width: 100%; padding: 0.75rem; margin: 1rem 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
-    button { background: #2ea44f; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 6px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 0.5rem; }
-    button:hover { background: #2c974b; }
-    #download { background: #0969da; display: none; }
-    #download:hover { background: #085ec4; }
-    #qrcode { margin: 1.5rem auto; display: flex; justify-content: center; }
+    :root {
+      --navx-navy: #0F294A;
+      --navx-orange: #F26522;
+      --navx-orange-hover: #D95314;
+      --navx-bg: #F3F5F8;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 3rem 1rem;
+      background: var(--navx-bg);
+      color: var(--navx-navy);
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      border-top: 6px solid var(--navx-orange);
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.12);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      margin: 0 0 0.25rem;
+      color: var(--navx-navy);
+      font-size: 1.5rem;
+    }
+    .subtitle {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: #5A6B82;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      color: var(--navx-navy);
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navx-orange);
+    }
+    .presets {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .preset-btn {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: var(--navx-navy);
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--navx-navy);
+    }
+    .colors {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .color-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    input[type="color"] {
+      border: none;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+    .badge-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--navx-orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: var(--navx-orange-hover);
+    }
+    #download {
+      background: var(--navx-navy);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.75rem;
+      display: none;
+    }
+    #download:hover {
+      background: #0A1D36;
+    }
+    #qrcode {
+      margin: 1.5rem auto;
+      display: flex;
+      justify-content: center;
+    }
+    #qrcode canvas {
+      max-width: 240px;
+      height: auto;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>QR Code Generator</h2>
-    <input type="text" id="text" placeholder="Enter URL or text..." />
-    <button onclick="generateQR()">Generate QR Code</button>
+    <h2>NavX Realty</h2>
+    <p class="subtitle">Branded QR Code Generator</p>
+
+    <input type="text" id="text" placeholder="Paste listing URL or link..." />
+
+    <div class="presets">
+      <button type="button" class="preset-btn" onclick="setColors('#0F294A', '#FFFFFF')">NavX Navy</button>
+      <button type="button" class="preset-btn" onclick="setColors('#F26522', '#FFFFFF')">NavX Orange</button>
+      <button type="button" class="preset-btn" onclick="setColors('#000000', '#FFFFFF')">Classic Black</button>
+    </div>
+
+    <div class="colors">
+      <label class="color-group">
+        QR Color
+        <input type="color" id="fgColor" value="#0F294A" onchange="generateQR()">
+      </label>
+      <label class="color-group">
+        Background
+        <input type="color" id="bgColor" value="#FFFFFF" onchange="generateQR()">
+      </label>
+    </div>
+
+    <label class="badge-toggle">
+      <input type="checkbox" id="showBadge" checked onchange="generateQR()">
+      Include "NavX" center badge
+    </label>
+
+    <button class="btn-primary" onclick="generateQR()">Generate QR Code</button>
     <div id="qrcode"></div>
-    <button id="download" onclick="downloadQR()">Download PNG</button>
+    <button id="download" onclick="downloadQR()">Download High-Res PNG</button>
   </div>
 
   <script>
     const qrContainer = document.getElementById("qrcode");
     const downloadBtn = document.getElementById("download");
+    const fgInput = document.getElementById("fgColor");
+    const bgInput = document.getElementById("bgColor");
+    const badgeToggle = document.getElementById("showBadge");
+
+    function setColors(fg, bg) {
+      fgInput.value = fg;
+      bgInput.value = bg;
+      generateQR();
+    }
 
     function generateQR() {
       const text = document.getElementById("text").value.trim();
       if (!text) return;
+
+      const size = 600; // High resolution for print/signs
+      const tempDiv = document.createElement("div");
+
+      new QRCode(tempDiv, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: fgInput.value,
+        colorLight: bgInput.value,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const canvas = tempDiv.querySelector("canvas");
+      if (!canvas) return;
+
+      if (badgeToggle.checked) {
+        const ctx = canvas.getContext("2d");
+        const badgeW = 165;
+        const badgeH = 68;
+        const x = (size - badgeW) / 2;
+        const y = (size - badgeH) / 2;
+
+        // Clean background cutout so QR dots don't crowd the letters
+        ctx.fillStyle = bgInput.value;
+        ctx.beginPath();
+        ctx.roundRect(x - 10, y - 10, badgeW + 20, badgeH + 20, 16);
+        ctx.fill();
+
+        // Bordered badge pill
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = fgInput.value;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(x, y, badgeW, badgeH, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // Draw "Nav" in Navy and "X" in Orange
+        ctx.font = "800 38px system-ui, -apple-system, sans-serif";
+        ctx.textBaseline = "middle";
+        const navText = "Nav";
+        const xText = "X";
+        const totalTextW = ctx.measureText(navText + xText).width;
+        const startX = (size - totalTextW) / 2;
+
+        ctx.fillStyle = "#0F294A";
+        ctx.fillText(navText, startX, size / 2 + 2);
+
+        ctx.fillStyle = "#F26522";
+        ctx.fillText(xText, startX + ctx.measureText(navText).width, size / 2 + 2);
+      }
+
       qrContainer.innerHTML = "";
-      new QRCode(qrContainer, { text: text, width: 220, height: 220 });
+      qrContainer.appendChild(canvas);
       downloadBtn.style.display = "block";
     }
 
     function downloadQR() {
-      const img = qrContainer.querySelector("img");
-      if (!img) return;
+      const canvas = qrContainer.querySelector("canvas");
+      if (!canvas) return;
       const link = document.createElement("a");
-      link.href = img.src;
-      link.download = "qrcode.png";
+      link.href = canvas.toDataURL("image/png");
+      link.download = "navx-branded-qrcode.png";
       link.click();
     }
   </script>
