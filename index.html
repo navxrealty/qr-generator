@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NavX Realty | QR Code Generator</title>
-  <script src="https://cloudflare.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     :root {
       --navx-navy: #0F294A;
@@ -204,7 +204,7 @@
       const text = document.getElementById("text").value.trim();
       if (!text) return;
 
-      const size = 600; // High resolution for print/signs
+      const size = 600;
       const tempDiv = document.createElement("div");
 
       new QRCode(tempDiv, {
@@ -226,13 +226,11 @@
         const x = (size - badgeW) / 2;
         const y = (size - badgeH) / 2;
 
-        // Clean background cutout so QR dots don't crowd the letters
         ctx.fillStyle = bgInput.value;
         ctx.beginPath();
         ctx.roundRect(x - 10, y - 10, badgeW + 20, badgeH + 20, 16);
         ctx.fill();
 
-        // Bordered badge pill
         ctx.fillStyle = "#FFFFFF";
         ctx.strokeStyle = fgInput.value;
         ctx.lineWidth = 6;
@@ -241,7 +239,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Draw "Nav" in Navy and "X" in Orange
         ctx.font = "800 38px system-ui, -apple-system, sans-serif";
         ctx.textBaseline = "middle";
         const navText = "Nav";
